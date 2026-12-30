@@ -15,11 +15,14 @@ In order to use this template and build a C++ application, you need to install a
   * **[cmake](https://cmake.org/download/)** (3.21 or newer)
   * A C++ compiler that supports C++ 20 
 
-If your target environment is Linux or Windows on an x86-64 architecture, then you may also opt into downloading one of our binary Slint packages. These are pre-compiled and require no further tools. You can find setup instructions and download links at
+You also need Slint itself. There are two ways to get it:
 
-<https://slint.dev/docs/cpp/cmake.html#install-binary-packages>
+  * **Prebuilt package:** the fastest way, without Rust. It's available for Linux and Windows.
+    Follow the [setup instructions](https://docs.slint.dev/latest/docs/cpp/cmake/#install-binary-packages), and pass `-DCMAKE_PREFIX_PATH=<directory of the package>` when you configure with CMake.
+    On Debian and Ubuntu, also install the libraries that it uses: `sudo apt install libfontconfig1 libgbm1 libinput10 libxkbcommon0`
+  * **Build from source:** if CMake doesn't find Slint, this template downloads the source code and compiles it. The first build takes several minutes.
 
-Alternatively, this template will automatically download the Slint sources and compile them. This option requires you to install Rust by following the [Rust Getting Started Guide](https://www.rust-lang.org/learn/get-started). Once this is done, you should have the ```rustc``` compiler and the ```cargo``` build system installed in your path.
+Building from source requires you to install Rust by following the [Rust Getting Started Guide](https://www.rust-lang.org/learn/get-started). Once this is done, you should have the ```rustc``` compiler and the ```cargo``` build system installed in your path.
 
 ## Usage
 

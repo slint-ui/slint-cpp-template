@@ -3,8 +3,15 @@ project(my_application LANGUAGES CXX)
 
 find_package(Slint 1.19 QUIET)
 if (NOT Slint_FOUND)
-  message("Slint could not be located in the CMake module search path. Downloading it from Git and building it locally")
   include(FetchContent)
+  if (NOT EXISTS "${FETCHCONTENT_BASE_DIR}/slint-src")
+    message("Slint wasn't found. Downloading its source code and building it, which requires Rust and takes several minutes.")
+    if (NOT CMAKE_CROSSCOMPILING AND (CMAKE_SYSTEM_NAME STREQUAL "Linux" OR MSVC))
+      message("To skip this, use the prebuilt package:\n"
+              "  1. Download it from the \"C++ SDK\" section of https://github.com/slint-ui/slint/releases/latest and install it.\n"
+              "  2. Configure in a new build directory, with -DCMAKE_PREFIX_PATH=<directory of the package>")
+    endif()
+  endif()
   FetchContent_Declare(
     Slint
     GIT_REPOSITORY https://github.com/slint-ui/slint.git

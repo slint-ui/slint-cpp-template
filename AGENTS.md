@@ -47,6 +47,10 @@ cmake --build build
 ./build/my_application
 ```
 
+If CMake doesn't find Slint, it builds Slint from source, which requires Rust and takes several minutes.
+On Linux and Windows, the [prebuilt package](https://docs.slint.dev/latest/docs/cpp/cmake/#install-binary-packages) avoids that.
+Configure in a new build directory with `-DCMAKE_PREFIX_PATH=<directory of the package>` to use it.
+
 ## Live Preview
 
 While you work on the UI, build and run the application with live preview.
