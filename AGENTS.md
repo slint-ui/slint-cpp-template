@@ -48,7 +48,7 @@ cmake --build build
 ```
 
 If CMake doesn't find Slint, it builds Slint from source, which requires Rust and takes several minutes.
-On Linux and Windows, the [prebuilt package](https://docs.slint.dev/latest/docs/cpp/cmake/#install-binary-packages) avoids that.
+On Linux with glibc 2.35 or newer and on Windows, both on x86-64 and arm64, the [prebuilt package](https://docs.slint.dev/latest/docs/cpp/cmake/#install-binary-packages) avoids that.
 Configure in a new build directory with `-DCMAKE_PREFIX_PATH=<directory of the package>` to use it.
 
 ## Live Preview

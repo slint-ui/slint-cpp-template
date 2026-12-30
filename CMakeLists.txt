@@ -6,8 +6,9 @@ if (NOT Slint_FOUND)
   include(FetchContent)
   if (NOT EXISTS "${FETCHCONTENT_BASE_DIR}/slint-src")
     message("Slint wasn't found. Downloading its source code and building it, which requires Rust and takes several minutes.")
-    if (NOT CMAKE_CROSSCOMPILING AND (CMAKE_SYSTEM_NAME STREQUAL "Linux" OR MSVC))
-      message("To skip this, use the prebuilt package:\n"
+    if (NOT CMAKE_CROSSCOMPILING AND (CMAKE_SYSTEM_NAME STREQUAL "Linux" OR MSVC)
+        AND CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|AMD64|aarch64|ARM64)$")
+      message("To skip this, use the prebuilt package. On Linux, it needs glibc 2.35 or newer.\n"
               "  1. Download it from the \"C++ SDK\" section of https://github.com/slint-ui/slint/releases/latest and install it.\n"
               "  2. Configure in a new build directory, with -DCMAKE_PREFIX_PATH=<directory of the package>")
     endif()
