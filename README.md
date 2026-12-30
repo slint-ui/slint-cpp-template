@@ -81,9 +81,9 @@ See the [Slint Android guide](https://docs.slint.dev/latest/docs/slint/guide/pla
 
 ## License
 
-You can use, change, and sell the code in this template without any conditions.
-Choose your own license for your application.
-The `LICENSE` file is an MIT license to fill in: add the year and your name, or replace the file.
+You can use, change, and sell the code in this template, and you don't have to keep a copyright notice for it.
+The `LICENSE` file is for your application, not for this template.
+It's an MIT license to fill in: add the year and your name, or replace the file with the license you choose.
 
 Slint has its own licenses, some of them free of charge. See [Slint's licensing options](https://slint.dev/pricing).
 
